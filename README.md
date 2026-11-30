@@ -1,0 +1,79 @@
+# Spectral and Simplicial Bounds
+
+Certified proofs, sharp thresholds, and explicit counterexamples in spectral graph theory, simplicial complexes, and Steklov eigenvalue problems. Each directory contains the LaTeX manuscript, compiled PDF, and a standalone standard-library Python certificate (`python3 -I -S`)—plus C++17 twins for papers 01–02 and Lean 4.33.1 formalizations for papers 07–08.
+
+Directories are ordered from fastest to verify by hand (`01`) to highest technical and computational depth (`08`).
+
+## Start Here — Human Verification Matrix
+
+| Paper | Difficulty | Parts Completed (Full vs Partial) | Verification Method (By Hand / Python `-I -S` / Lean 4) | Est. Human Audit Time | Zenodo DOI |
+|---|---|---|---|---|---|
+| [`01-cazenave-643/`](01-cazenave-643/) — **Cazenave #643 (Randić Spectral Bound)** | Elementary / Short | **Full Resolution** — complete 4-line proof + exact barbell identities | By hand + Python `-I -S` (+ C++17 twin) | ~5 min by hand | [10.5281/zenodo.24669202](https://doi.org/10.5281/zenodo.24669202) |
+| [`02-lew-signless-disproof/`](02-lew-signless-disproof/) — **Lew §7.2 Signless Brouwer Disproof** | Medium | **Full Disproof (all $r \ge 2$)** — explicit 10-facet counterexample family | By hand + Python `-I -S` (+ C++17 twin) | ~15 min + exact Python check | [10.5281/zenodo.24669953](https://doi.org/10.5281/zenodo.24669953) |
+| [`03-nikiforov-aalpha-variance/`](03-nikiforov-aalpha-variance/) — **Nikiforov $A_\alpha$ Nordhaus–Gaddum Degree-Variance Bound** | Medium | **Full Theorem + Equality Trichotomy** — $S(S+(1-\alpha)n) \ge 4V$, optimal constant $4$ | By hand + Python `-I -S` | ~20 min + exact Python check | [10.5281/zenodo.24679485](https://doi.org/10.5281/zenodo.24679485) |
+| [`04-distance-laplacian-brouwer/`](04-distance-laplacian-brouwer/) — **Distance-Laplacian Brouwer Rank Transition** | Medium-High | **Full Resolution** — sharp threshold $3 - \sqrt{6} \approx 55.05\%$ + 16-vertex tree witness | By hand + Python `-I -S` | ~20 min + exact Python check | [10.5281/zenodo.24679026](https://doi.org/10.5281/zenodo.24679026) |
+| [`05-distance-signless-laplacian/`](05-distance-signless-laplacian/) — **Distance Signless Laplacian Rank Transitions** | Medium-High | **Full Resolution** — sharp thresholds $3 - \sqrt{6}$ & $(9-\sqrt{69})/4 \approx 17.33\%$, 124-vertex exact witness | By hand + Python `-I -S` | ~20 min + exact Python check | [10.5281/zenodo.24680588](https://doi.org/10.5281/zenodo.24680588) |
+| [`06-duval-reiner-min-vertices/`](06-duval-reiner-min-vertices/) — **Duval–Reiner Minimum Vertex Counts** | High (Combinatorial Exhaustion) | **Full Classification in dims 2–4** — exact minima `7, 7, 8` across `3.18M` families + `32,767` proper subfamilies | By hand + Python `-I -S` | ~25 min + exact Python check | [10.5281/zenodo.24679331](https://doi.org/10.5281/zenodo.24679331) |
+| [`07-steklov-annulus-eighth-order/`](07-steklov-annulus-eighth-order/) — **Eighth-Order Steklov Spectral Gap on Perturbed Annuli** | High (Spectral PDE + Lean 4) | **Full Asymptotic Expansion + Collision Witness** — $\sigma_4 - \sigma_3 = Ce^8 + O(e^{10})$, exact collision at $e = 1/64$ | By hand + Python `-I -S` + Lean 4.33.1 | ~30 min + Lean 4 & Python | [10.5281/zenodo.24679937](https://doi.org/10.5281/zenodo.24679937) |
+| [`08-distance-aalpha-universality/`](08-distance-aalpha-universality/) — **Distance $A_\alpha$ Rank-Transition Universality & Monotone Nesting** | High (Spectral Algebra + Lean 4) | **Full Extension ($\alpha \in (0,1)$, modulo $bn^2/4$ discretization bound)** — $\alpha$-free limiting thresholds $[c(b), b]$, $O(1/\alpha)$ window scaling, strict nesting $V(\alpha') \subseteq V(\alpha)$ | By hand + Python `-I -S` (`--mutate`) + Lean 4.33.1 (20 thms) | ~35 min + Lean 4 & Python | [10.5281/zenodo.24694537](https://doi.org/10.5281/zenodo.24694537) |
+
+## Quickstart — Run All Verifiers
+
+Run the entire suite in isolated Python standard-library mode (`-I -S`, zero third-party packages):
+
+```sh
+./verify_all.sh
+```
+
+## Individual 1-Line Replay Commands
+
+Run any certificate directly from the repository root:
+
+```sh
+# 01 — Cazenave #643 (Randić Spectral Bound)
+python3 -I -S 01-cazenave-643/verification/verify.py
+
+# 02 — Lew §7.2 Signless Brouwer Disproof (imports sibling modules census.py, spectral.py)
+python3 -S -B 02-lew-signless-disproof/verification/verify.py
+
+# 03 — Nikiforov A_alpha Nordhaus–Gaddum Degree-Variance Bound
+python3 -I -S 03-nikiforov-aalpha-variance/verify_net.py
+
+# 04 — Distance-Laplacian Brouwer Rank Transition
+python3 -I -S 04-distance-laplacian-brouwer/verify_spectral.py
+
+# 05 — Distance Signless Laplacian Rank Transitions
+python3 -I -S 05-distance-signless-laplacian/verify_fusion_spectral.py
+
+# 06 — Duval–Reiner Minimum Vertex Counts (dims 2–4)
+python3 -I -S 06-duval-reiner-min-vertices/verify_duval_reiner.py
+
+# 07 — Eighth-Order Steklov Spectral Gap on Perturbed Annuli (Python + Lean 4.33.1)
+python3 -I -S 07-steklov-annulus-eighth-order/verify_pde.py
+lean +leanprover/lean4:v4.33.1 -j2 -DwarningAsError=true 07-steklov-annulus-eighth-order/AnnulusGap.lean
+
+# 08 — Distance A_alpha Rank-Transition Universality & Monotone Nesting (Python + Lean 4.33.1)
+python3 -I -S 08-distance-aalpha-universality/verify_distance_aalpha.py
+python3 -I -S 08-distance-aalpha-universality/verify_distance_aalpha.py --mutate
+```
+
+### Optional C++17 Twin Checks (Papers 01 & 02)
+
+Papers `01` and `02` also include independent C++17 verifiers compiled with `-fsanitize=undefined` and compared byte-for-byte against the Python certificates:
+
+```sh
+01-cazenave-643/verification/check.sh
+02-lew-signless-disproof/verification/verify.sh
+```
+
+## Repository Layout
+
+- `01-cazenave-643/` — `main.tex`, `main.pdf`, `verification/` (`verify.py`, `verify.cpp`, `check.sh`, `receipt.txt`, `summary.md`, `CAZENAVE_SEC7_REPORT.md`)
+- `02-lew-signless-disproof/` — `main.tex`, `main.pdf`, `verification/` (`verify.py`, `verify.cpp`, `verify.sh`, `census.py`, `spectral.py`, `receipt.txt`, `summary.md`, `SIGNLESS_R2_REPORT.md`)
+- `03-nikiforov-aalpha-variance/` — `paper.tex`, `paper.pdf`, `verify_net.py`, `VERIFY.md`, `README.md`
+- `04-distance-laplacian-brouwer/` — `paper.tex`, `paper.pdf`, `verify_spectral.py`, `VERIFY.md`, `README.md`
+- `05-distance-signless-laplacian/` — `paper.tex`, `paper.pdf`, `verify_fusion_spectral.py`, `VERIFY.md`, `README.md`
+- `06-duval-reiner-min-vertices/` — `paper.tex`, `paper.pdf`, `verify_duval_reiner.py`, `VERIFY.md`, `README.md`
+- `07-steklov-annulus-eighth-order/` — `paper.tex`, `paper.pdf`, `verify_pde.py`, `AnnulusGap.lean`, `VERIFY.md`, `README.md`
+- `08-distance-aalpha-universality/` — `paper.tex`, `paper.pdf`, `verify_distance_aalpha.py`, `Challenge/Basic.lean`, `LEAN_AXIOMS.txt`, `DISTANCE_AALPHA_REPORT.md`, `VERIFY.md`, `README.md`
+- `verify_all.sh` — top-level runner for all 8 Python `-I -S` certificates + negative control (plus optional Lean 4 check)

@@ -1,0 +1,33 @@
+# Spectral and Simplicial Bounds
+
+> Eight Zenodo-archived manuscripts with standalone standard-library Python exact-arithmetic verifiers (`python3 -I -S`), dual C++17 UBSan checkers (papers 01-02), and Lean 4.33.1 formalizations (papers 07-08) in spectral graph theory, simplicial complexes, and Steklov eigenvalue problems.
+
+## Quick Facts
+- Author: Drew Garman <dru@drewgarman.dev>
+- Repository: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- MSC2020: 05C50, 05E45, 05C12, 35P15, 68V20
+- Manuscripts (8):
+  1. Cazenave #643 Randić-spectral bound R(G) > lambda_2(G) + 1 and 2m > lambda_1^2 + (lambda_2+1)^2 (DOI: 10.5281/zenodo.24669202).
+  2. Lew §7.2 signless higher-dimensional Brouwer disproof for all r >= 2, k = 2 via minimal 10-facet counterexample (DOI: 10.5281/zenodo.24669953).
+  3. Nikiforov A_alpha Nordhaus-Gaddum degree-variance bound S(S+(1-alpha)n) >= 4V with equality trichotomy (DOI: 10.5281/zenodo.24679485).
+  4. Distance-Laplacian Brouwer rank transition at 3 - sqrt(6) with 16-vertex tree witness (DOI: 10.5281/zenodo.24679026).
+  5. Distance signless Laplacian rank transitions at 3 - sqrt(6) and (9 - sqrt(69))/4 with 124-vertex witness (DOI: 10.5281/zenodo.24680588).
+  6. Duval-Reiner minimum vertex counts in dimensions 2, 3, 4 (exact minima 7, 7, 8; DOI: 10.5281/zenodo.24679331).
+  7. Eighth-order Steklov spectral gap on perturbed annuli sigma_4 - sigma_3 = C*e^8 + O(e^10) with Lean 4.33.1 (DOI: 10.5281/zenodo.24679937).
+  8. Distance A_alpha rank-transition universality and monotone nesting for alpha in (0,1), modulo explicit b*n^2/4 discretization bound, with 20 Lean 4.33.1 theorems (DOI: 10.5281/zenodo.24694537).
+- One-Command Verification: `./verify_all.sh`
+
+## Key Files & Directories
+- `README.md`: Ranked human verification matrix, DOIs, and individual 1-line replay commands.
+- `verify_all.sh`: Top-level runner for all 8 Python `-I -S` certificates + negative control.
+- `01-cazenave-643/` through `08-distance-aalpha-universality/`: Self-contained manuscript, verifier, and Lean 4 directories.
+- `CITATION.cff`: Machine-readable citation metadata.
+
+## Related Repositories & Contact
+- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
+- Solved Conjectures Monorepo: https://github.com/idirectships/solved-conjectures
+- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
+- General Relativity Black-Hole Theorems: https://github.com/idirectships/general-relativity-black-hole-theorems
+- Quantum Information & Discrete Geometry: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
+- Independent Validation / Peer Review: https://github.com/idirectships/spectral-graph-and-simplicial-theorems/issues or dru@drewgarman.dev

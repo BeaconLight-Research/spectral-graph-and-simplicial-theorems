@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use these manuscripts, exact-arithmetic certificates, or Lean 4 formalizations, please cite this repository as below."
+title: "Spectral and Simplicial Bounds: Certified Proofs, Sharp Thresholds, and Counterexamples"
+type: software
+authors:
+  - family-names: "Garman"
+    given-names: "Drew"
+    email: "dru@drewgarman.dev"
+    affiliation: "BeaconLight Research / iDirect Ships"
+repository-code: "https://github.com/idirectships/spectral-graph-and-simplicial-theorems"
+url: "https://github.com/idirectships/spectral-graph-and-simplicial-theorems"
+license: "MIT"
+date-released: "2026-11-30"
+keywords:
+  - "spectral graph theory"
+  - "simplicial complexes"
+  - "Steklov eigenvalues"
+  - "distance Laplacian"
+  - "Brouwer conjecture"
+  - "Nikiforov A_alpha matrix"
+  - "Duval-Reiner"
+  - "Lean 4"
+  - "exact arithmetic"

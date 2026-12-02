@@ -79,3 +79,30 @@ Papers `01` and `02` also include independent C++17 verifiers compiled with `-fs
 - `07-steklov-annulus-eighth-order/` — `paper.tex`, `paper.pdf`, `verify_pde.py`, `AnnulusGap.lean`, `VERIFY.md`, `README.md`
 - `08-distance-aalpha-universality/` — `paper.tex`, `paper.pdf`, `verify_distance_aalpha.py`, `Challenge/Basic.lean`, `LEAN_AXIOMS.txt`, `DISTANCE_AALPHA_REPORT.md`, `VERIFY.md`, `README.md`
 - `verify_all.sh` — top-level runner for all 8 Python `-I -S` certificates + negative control (plus optional Lean 4 check)
+
+---
+
+## Quick Facts & Verification
+
+| Field | Value |
+|---|---|
+| **MSC2020** | `05C50` (Graphs and linear algebra), `05E45` (Simplicial complexes), `05C12` (Distance in graphs), `35P15` (PDE eigenvalue estimates), `68V20` (Formalization of mathematics) |
+| **Scope of Collection** | 8 Zenodo-archived manuscripts: Cazenave `#643` Randić–spectral bound (`01`), Lew §7.2 signless higher-dimensional Brouwer disproof (`02`), Nikiforov $A_\alpha$ Nordhaus–Gaddum variance bound (`03`), distance-Laplacian and distance signless Laplacian Brouwer rank transitions (`04–05`), Duval–Reiner minimum vertex counts in dims 2–4 (`06`), eighth-order Steklov spectral gap on perturbed annuli (`07`), and distance $A_\alpha$ rank-transition universality (`08`) |
+| **Scope Boundaries** | Papers `01–07` are complete resolutions on their stated domains; paper `08` holds for all $\alpha \in (0,1)$ modulo the explicit $bn^2/4$ discretization bound stated in the manuscript |
+| **Formal & Exact Verification** | Isolated stdlib `python3 -I -S` exact-arithmetic verifiers across all 8 papers, dual UBSan C++17 verifiers (`01–02`), and Lean 4.33.1 formalizations (`07–08`, `-DwarningAsError=true`, `0 sorry`, standard axioms `{propext, Classical.choice, Quot.sound}`) |
+| **One-Command Check** | `./verify_all.sh` |
+
+---
+
+## For Mathematicians & Referees — Independent Validation
+
+Independent verification, certificate audits, and counterexample reports are welcomed.
+
+- **Report issues or counterexamples:** Open a [GitHub Issue](https://github.com/idirectships/spectral-graph-and-simplicial-theorems/issues) or email **Drew Garman** at `dru@drewgarman.dev`.
+- **2027 Lean 4 Preprints Hub:** [idirectships/beaconlight-lean4-preprints-2027](https://github.com/idirectships/beaconlight-lean4-preprints-2027)
+- **Sibling Mathematical Repositories:**
+  - [idirectships/solved-conjectures](https://github.com/idirectships/solved-conjectures) — Archival monorepo across 51 open-problem bundles
+  - [idirectships/alan-lew-conjecture-1-5](https://github.com/idirectships/alan-lew-conjecture-1-5) — Alan Lew's Conjecture 1.5 (Lean 4.33.1 + 12 exact certificates)
+  - [idirectships/erdos-170-19-610-certified-proofs](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Open Erdős problems (`#128`, `#170`, `#19`, `#610`)
+  - [idirectships/general-relativity-black-hole-theorems](https://github.com/idirectships/general-relativity-black-hole-theorems) — 15 black-hole theorems in mathematical general relativity
+  - [idirectships/quantum-mub10-ame84-and-borsuk4](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4) — Discrete geometry (Borsuk $d=4,5,6$), quantum information (`AME(8,4)`, $\mathbb{C}^{10}$ MUBs), and $\mathrm{CAT}(0)$ tensor rank

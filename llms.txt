@@ -4,7 +4,7 @@
 
 ## Quick Facts
 - Author: Drew Garman <dru@drewgarman.dev>
-- Repository: https://github.com/idirectships/spectral-graph-and-simplicial-theorems
+- Repository: https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems
 - MSC2020: 05C50, 05E45, 05C12, 35P15, 68V20
 - Manuscripts (8):
   1. Cazenave #643 Randić-spectral bound R(G) > lambda_2(G) + 1 and 2m > lambda_1^2 + (lambda_2+1)^2 (DOI: 10.5281/zenodo.24669202).
@@ -24,10 +24,10 @@
 - `CITATION.cff`: Machine-readable citation metadata.
 
 ## Related Repositories & Contact
-- 2027 Lean 4 Preprints Hub: https://github.com/idirectships/beaconlight-lean4-preprints-2027
+- 2027 Lean 4 Preprints Hub: https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027
 - Solved Conjectures Monorepo: https://github.com/idirectships/solved-conjectures
-- Alan Lew Conjecture 1.5: https://github.com/idirectships/alan-lew-conjecture-1-5
-- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/idirectships/erdos-170-19-610-certified-proofs
-- General Relativity Black-Hole Theorems: https://github.com/idirectships/general-relativity-black-hole-theorems
-- Quantum Information & Discrete Geometry: https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
-- Independent Validation / Peer Review: https://github.com/idirectships/spectral-graph-and-simplicial-theorems/issues or dru@drewgarman.dev
+- Alan Lew Conjecture 1.5: https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5
+- Erdős Certified Proofs (#128, #170, #19, #610): https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs
+- General Relativity Black-Hole Theorems: https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems
+- Quantum Information & Discrete Geometry: https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4
+- Independent Validation / Peer Review: https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems/issues or dru@drewgarman.dev

@@ -7,8 +7,8 @@ authors:
     given-names: "Drew"
     email: "dru@drewgarman.dev"
     affiliation: "BeaconLight Research / iDirect Ships"
-repository-code: "https://github.com/idirectships/spectral-graph-and-simplicial-theorems"
-url: "https://github.com/idirectships/spectral-graph-and-simplicial-theorems"
+repository-code: "https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems"
+url: "https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems"
 license: "MIT"
 date-released: "2026-11-30"
 keywords:
